@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Debug native binary",
+    "build": {
+      "command": "cc src/year/2025/2/main.c -g",
+      // "args": ["-g"],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    },
+    "program": "$ZED_WORKTREE_ROOT/a.out",
+    "request": "launch",
+    "adapter": "CodeLLDB"
+  }
+]

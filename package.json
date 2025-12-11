@@ -1,0 +1,16 @@
+{
+  "name": "aoc-bun",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "watch": "sh -c 'bun --watch run src/year/$1/$2/index.ts' --",
+    "day5": "bun run src/year/2025/5/index.ts"
+  }
+}
