@@ -61,6 +61,7 @@ const machines = lines.map((line) => {
 }
 
 {
+  // part2
   const part2Machines = machines.map((machine) => ({
     buttons: machine.buttons,
     goal: machine.part2Goal,
@@ -76,20 +77,19 @@ const machines = lines.map((line) => {
       const goalParities = machine.goal.map((val) => val % 2);
 
       const buttonCombinationAmount = 2 ** buttons.length;
-      const buttonCombinationsAreCorrectParity: number[][][] = [];
+      const buttonsCombationsWithCorrectParity: number[][][] = [];
       for (let i = 0; i < buttonCombinationAmount; i++) {
         const currentCombination: number[][] = [];
         for (let index = 0; index < buttons.length; index++) {
-          const bitIs1 = (i & (1 << index)) !== 0;
-          if (bitIs1) {
+          if ((i & (1 << index)) > 0) {
             currentCombination.push(buttons[index]!);
           }
         }
-        buttonCombinationsAreCorrectParity.push(currentCombination);
+        buttonsCombationsWithCorrectParity.push(currentCombination);
       }
 
       const validButtonCombinations: number[][][] =
-        buttonCombinationsAreCorrectParity.filter((buttons) => {
+        buttonsCombationsWithCorrectParity.filter((buttons) => {
           const state = machine.goal.slice().fill(0);
           for (const button of buttons) {
             for (const idx of button) {
